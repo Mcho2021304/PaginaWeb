@@ -1,0 +1,153 @@
+
+/* ===========================
+   Paleta azul elegante y base simple
+   =========================== */
+:root {
+  --bg: #e8edf3;              /* azul grisáceo claro */
+  --card: #ffffff;            /* blanco para contenido */
+  --text: #1f2937;            /* gris oscuro */
+  --muted: #4b5563;           /* gris medio */
+  --primary: #1e40af;         /* azul profundo */
+  --accent: #2563eb;          /* azul brillante */
+  --header: #1e3a8a;          /* azul intenso para header */
+  --header-border: #1e293b;   /* borde más oscuro */
+  --radius: 12px;
+  --container: 1000px;
+}
+
+/* Reset básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===========================
+   Header y navegación
+   =========================== */
+.main-header {
+  background: var(--header);
+  color: #fff;
+  border-bottom: 3px solid var(--header-border);
+}
+
+.navbar {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--primary);
+}
+
+.navbar ul li a:hover {
+  background: var(--accent);
+}
+
+/* ===========================
+   Contenido principal
+   =========================== */
+main {
+  max-width: 800px;
+  margin: 20px auto;
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid #ddd;
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ===========================
+   Sección de Cartillas Cuadradas
+   =========================== */
+
+/* Contenedor: Se adapta al ancho del main */
+.cards-container {
+  display: grid;
+  /* Crea columnas de igual tamaño que se ajustan solas */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.card-square {
+  background: var(--card);
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  
+  /* Esto hace que siempre sea un cuadrado */
+  aspect-ratio: 1 / 1; 
+  
+  /* Centrado del contenido */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto decorativo y de hover */
+.card-square:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Línea decorativa superior */
+.card-square::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--primary);
+}
+
+.card-square h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.card-square p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0; /* Quitamos el margen para que no rompa el centrado */
+}
